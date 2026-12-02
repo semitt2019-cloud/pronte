@@ -923,3 +923,32 @@ suratthani-samui.jpg
 ตรวจสิทธิ์: 2026-11-24
 ใช้ไฟล์ย่อขนาด 1280 พิกเซล ไม่ครอบตัดหรือปรับสี
 
+
+
+koh-phangan-bottle-beach.jpg
+ผู้ถ่าย: Christian Fernandez Gamio (Golfer70)
+ต้นทาง: https://commons.wikimedia.org/wiki/File:Koh_Phangan_BottleBeach_22.jpg
+ใบอนุญาต: https://creativecommons.org/licenses/by-sa/3.0
+ตรวจสิทธิ์: 2026-12-02
+ใช้ไฟล์ย่อขนาด 1280 พิกเซล ไม่ครอบตัดหรือปรับสี
+
+koh-tao-shark-bay.jpg
+ผู้ถ่าย: Jonathan Macleay
+ต้นทาง: https://commons.wikimedia.org/wiki/File:Koh_Tao,_View_from_Shark_Bay,_Thailand.jpg
+ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0
+ตรวจสิทธิ์: 2026-12-02
+ใช้ไฟล์ย่อขนาด 1280 พิกเซล ไม่ครอบตัดหรือปรับสี
+
+koh-phi-phi.jpg
+ผู้ถ่าย: Rcx10dd10
+ต้นทาง: https://commons.wikimedia.org/wiki/File:Koh_phi_phi.jpg
+ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0
+ตรวจสิทธิ์: 2026-12-02
+ใช้ไฟล์ย่อขนาด 1280 พิกเซล ไม่ครอบตัดหรือปรับสี
+
+koh-lanta-klong-nin.jpg
+ผู้ถ่าย: Fabio Achilli
+ต้นทาง: https://commons.wikimedia.org/wiki/File:Klong_Nin_Beach,_Koh_Lanta.jpg
+ใบอนุญาต: https://creativecommons.org/licenses/by/2.0
+ตรวจสิทธิ์: 2026-12-02
+ใช้ไฟล์ย่อขนาด 1280 พิกเซล ไม่ครอบตัดหรือปรับสี
