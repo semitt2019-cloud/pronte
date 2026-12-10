@@ -12,6 +12,103 @@ const guides = KEYWORD_GUIDES.flatMap((slug) => {
 });
 const title = 'บทความโปรเน็ต AIS ความรู้เน็ตมือถือ เปิดซิมใหม่ และเน็ตนักเรียน';
 const groups = (['travel', 'guide', 'students', 'newsim'] as const).map((k) => ({ key: k, ...CATEGORIES[k], posts: POSTS.filter((p) => catOf(p) === k) })).filter((g) => g.posts.length);
+const travelRegions = [
+  { id: 'north', name: 'ภาคเหนือ', provinces: [
+    ['เชียงใหม่', 'chiang-mai-travel'],
+    ['เชียงราย', 'chiang-rai-travel'],
+    ['น่าน', 'nan-travel'],
+    ['พะเยา', 'phayao-travel'],
+    ['แพร่', 'phrae-travel'],
+    ['แม่ฮ่องสอน', 'mae-hong-son-travel'],
+    ['ลำปาง', 'lampang-travel'],
+    ['ลำพูน', 'lamphun-travel'],
+    ['อุตรดิตถ์', 'uttaradit-travel'],
+  ] },
+  { id: 'central', name: 'ภาคกลาง', provinces: [
+    ['กรุงเทพมหานคร', 'bangkok-travel-guide'],
+    ['กำแพงเพชร', 'kamphaeng-phet-travel-guide'],
+    ['ชัยนาท', 'chai-nat-travel-guide'],
+    ['นครนายก', 'nakhon-nayok-travel-guide'],
+    ['นครปฐม', 'nakhon-pathom-travel-guide'],
+    ['นครสวรรค์', 'nakhon-sawan-travel-guide'],
+    ['นนทบุรี', 'nonthaburi-travel-guide'],
+    ['ปทุมธานี', 'pathum-thani-travel-guide'],
+    ['พระนครศรีอยุธยา', 'ayutthaya-one-day'],
+    ['พิจิตร', 'phichit-travel-guide'],
+    ['พิษณุโลก', 'phitsanulok-travel-guide'],
+    ['เพชรบูรณ์', 'phetchabun-travel-guide'],
+    ['ลพบุรี', 'lopburi-travel-guide'],
+    ['สมุทรปราการ', 'samut-prakan-travel-guide'],
+    ['สมุทรสงคราม', 'samut-songkhram-travel-guide'],
+    ['สมุทรสาคร', 'samut-sakhon-travel-guide'],
+    ['สระบุรี', 'saraburi-travel-guide'],
+    ['สิงห์บุรี', 'sing-buri-travel-guide'],
+    ['สุโขทัย', 'sukhothai-travel-guide'],
+    ['สุพรรณบุรี', 'suphan-buri-travel-guide'],
+    ['อ่างทอง', 'ang-thong-travel-guide'],
+    ['อุทัยธานี', 'uthai-thani-travel-guide'],
+  ] },
+  { id: 'northeast', name: 'ภาคตะวันออกเฉียงเหนือ', provinces: [
+    ['กาฬสินธุ์', 'kalasin-travel-guide'],
+    ['ขอนแก่น', 'khon-kaen-travel-guide'],
+    ['ชัยภูมิ', 'chaiyaphum-travel-guide'],
+    ['นครพนม', 'nakhon-phanom-travel-guide'],
+    ['นครราชสีมา', 'nakhon-ratchasima-travel-guide'],
+    ['บึงกาฬ', 'bueng-kan-travel-guide'],
+    ['บุรีรัมย์', 'buriram-travel-guide'],
+    ['มหาสารคาม', 'maha-sarakham-travel-guide'],
+    ['มุกดาหาร', 'mukdahan-travel-guide'],
+    ['ยโสธร', 'yasothon-travel-guide'],
+    ['ร้อยเอ็ด', 'roi-et-travel-guide'],
+    ['เลย', 'loei-travel-guide'],
+    ['ศรีสะเกษ', 'sisaket-travel-guide'],
+    ['สกลนคร', 'sakon-nakhon-travel-guide'],
+    ['สุรินทร์', 'surin-travel-guide'],
+    ['หนองคาย', 'nong-khai-travel-guide'],
+    ['หนองบัวลำภู', 'nong-bua-lamphu-travel-guide'],
+    ['อำนาจเจริญ', 'amnat-charoen-travel-guide'],
+    ['อุดรธานี', 'udon-thani-travel-guide'],
+    ['อุบลราชธานี', 'ubon-ratchathani-travel-guide'],
+  ] },
+  { id: 'east', name: 'ภาคตะวันออก', provinces: [
+    ['จันทบุรี', 'chanthaburi-travel-guide'],
+    ['ฉะเชิงเทรา', 'chachoengsao-travel-guide'],
+    ['ชลบุรี', 'chonburi-travel-guide'],
+    ['ตราด', 'trat-travel-guide'],
+    ['ปราจีนบุรี', 'prachinburi-travel-guide'],
+    ['ระยอง', 'rayong-travel-guide'],
+    ['สระแก้ว', 'sa-kaeo-travel-guide'],
+  ] },
+  { id: 'west', name: 'ภาคตะวันตก', provinces: [
+    ['กาญจนบุรี', 'kanchanaburi-one-day'],
+    ['ตาก', 'tak-umphang-travel-guide'],
+    ['ประจวบคีรีขันธ์', 'hua-hin-one-day'],
+    ['เพชรบุรี', 'phetchaburi-travel-guide'],
+    ['ราชบุรี', 'ratchaburi-damnoen-saduak'],
+  ] },
+  { id: 'south', name: 'ภาคใต้', provinces: [
+    ['กระบี่', 'krabi-travel-guide'],
+    ['ชุมพร', 'chumphon-travel-guide'],
+    ['ตรัง', 'trang-travel-guide'],
+    ['นครศรีธรรมราช', 'nakhon-si-thammarat-travel-guide'],
+    ['นราธิวาส', 'narathiwat-travel-guide'],
+    ['ปัตตานี', 'pattani-travel-guide'],
+    ['พังงา', 'phang-nga-travel-guide'],
+    ['พัทลุง', 'phatthalung-travel-guide'],
+    ['ภูเก็ต', 'phuket-travel-guide'],
+    ['ยะลา', 'yala-travel-guide'],
+    ['ระนอง', 'ranong-travel-guide'],
+    ['สงขลา', 'songkhla-travel-guide'],
+    ['สตูล', 'satun-travel-guide'],
+    ['สุราษฎร์ธานี', 'surat-thani-travel-guide'],
+  ] },
+].map((region) => ({
+  ...region,
+  provinces: region.provinces.flatMap(([name, slug]) =>
+    POSTS.some((p) => p.slug === slug && catOf(p) === 'travel') ? [{ name, slug }] : [],
+  ),
+}));
+const provincialSlugs = new Set(travelRegions.flatMap((r) => r.provinces.map((p) => p.slug)));
 const description = 'รวมบทความโปรเน็ต AIS ความรู้เน็ตมือถือ แก้เน็ตช้า ตั้งค่า APN 5G เรื่องเปิดซิมใหม่ ลงทะเบียน แก้ปัญหาซิม และบทความสำหรับนักเรียน นักศึกษา เรียนออนไลน์ใช้เน็ตเท่าไร ประหยัดเน็ตยังไง อ่านง่าย ทำตามได้ทันที';
 const schema = [
   breadcrumb([['หน้าแรก', '/'], ['บทความ', '/blog/']]),
@@ -54,8 +151,29 @@ const schema = [
   {groups.map((g) => (
     <section id={g.key} class="grp">
       <h2>{g.label}</h2>
+      {g.key === 'travel' && (
+        <>
+          <p>เลือกภาคแล้วแตะชื่อจังหวัดเพื่อเปิดคู่มือเที่ยว หรือดูทริปเฉพาะจุดและคู่มือฉบับอื่นด้านล่าง</p>
+          <nav class="chips" aria-label="เลือกภาคท่องเที่ยว">
+            {travelRegions.map((r) => (
+              <a href={`#travel-${r.id}`}>{r.name} <small>{r.provinces.length}</small></a>
+            ))}
+          </nav>
+          <div class="travel-regions">
+            {travelRegions.map((r) => (
+              <section id={`travel-${r.id}`} class="region">
+                <h3>{r.name} <small>{r.provinces.length} จังหวัด</small></h3>
+                <ul>
+                  {r.provinces.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.name}</a></li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+          <h3>ทริปเฉพาะจุดและคู่มือฉบับอื่น</h3>
+        </>
+      )}
       <div class="list">
-        {g.posts.map((p, i) => (
+        {g.posts.filter((p) => g.key !== 'travel' || !provincialSlugs.has(p.slug)).map((p, i) => (
           <a class="post" href={`/blog/${p.slug}/`}>
             <span class="n">{String(i + 1).padStart(2, '0')}</span>
             <div>
@@ -95,4 +213,11 @@ const schema = [
   .post b { font-size: 1.05rem; }
   .post p { margin: 4px 0; color: var(--muted); font-size: .9rem; }
   .post small { color: var(--muted); font-size: .78rem; }
+  .travel-regions { display: grid; gap: 12px; margin-top: 16px; }
+  .region { scroll-margin-top: 130px; border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px; }
+  .region h3 { margin: 0 0 8px; }
+  .region small { color: var(--muted); font-size: .8rem; font-weight: 400; }
+  .region ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .region a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; }
+  .region a:hover, .region a:focus-visible { color: var(--lime-ink); text-decoration: underline; }
 </style>
