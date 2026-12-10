@@ -25,7 +25,7 @@ const { meta, mod, slug } = post;
 const path = `/blog/${slug}/`;
 const cat = catOf(post);
 const C = CATEGORIES[cat];
-const travelOfferPilot = cat === 'travel' && [
+const travelOfferPilot = [
   'bangkok-travel-guide', 'chiang-mai-travel-guide', 'phuket-travel-guide',
   'kanchanaburi-one-day', 'how-many-gb-for-3-day-trip',
 ].includes(slug);
