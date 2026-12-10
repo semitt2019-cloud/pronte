@@ -27,14 +27,19 @@ const TRIPS: { code: string; trip: string; why: string; hot?: boolean }[] = [
   { code: '7721', trip: 'ไปเช้า เย็นกลับ', why: 'เที่ยววันเดียว ใช้แผนที่ ลงรูป เรียกรถได้ทั้งวัน แถมโทรฟรี 10 นาที' },
   { code: '7724', trip: 'เสาร์–อาทิตย์', why: '48 ชั่วโมงเต็ม ถูกกว่ากดรายวัน 2 ครั้ง ไม่ต้องจำว่าต้องสมัครใหม่' },
   { code: '7719', trip: 'วันหยุดยาว 3 วัน', why: '3 วันเต็ม ตกวันละ 35 บาท พร้อมเน็ต 5G ความเร็วสูงสุดวันละ 1GB', hot: true },
-  { code: '7720', trip: '3 วัน ไลฟ์ / แชร์ให้เพื่อน', why: 'ความเร็ว 6 Mbps พอไลฟ์สดระหว่างทริป และแชร์ฮอตสปอตให้เพื่อนในรถ' },
+  { code: '7720', trip: '3 วัน ไลฟ์ / แชร์ให้เพื่อน', why: 'ความเร็วสูงกว่าตัวเลือก 4 Mbps เหมาะเมื่อใช้งานหนักขึ้น ความเร็วจริงขึ้นกับสัญญาณ' },
   { code: '7629', trip: 'ทริปยาว 1 สัปดาห์', why: '7 วันเพียง 130 บาท ใช้แผนที่ แชต โซเชียลได้ตลอดทริป' },
   { code: '7154', trip: 'สัปดาห์ ดูคลิปด้วย', why: '7 วัน 4 Mbps ดู YouTube / ซีรีส์ที่ที่พักได้ลื่นกว่า' },
 ];
 const trips = TRIPS.map((t) => ({ ...get(t.code), ...t }));
+const groups = [
+  { id: 'trip-1-day', label: 'เที่ยววันเดียว', min: 1, max: 1 },
+  { id: 'trip-2-3-days', label: 'เที่ยว 2–3 วัน', min: 2, max: 3 },
+  { id: 'trip-5-7-days', label: 'เที่ยว 5–7 วัน', min: 7, max: 7 },
+];
 
 const save = daily.price * main.days - main.price;
-const title = 'โปรเน็ตไปเที่ยว AIS ไม่อั้น 2 วัน 3 วัน 7 วัน เน็ตไม่หมดกลางทริป';
+const title = 'โปรเน็ต AIS ไปเที่ยวในไทย 1 วัน 2–3 วัน และ 7 วัน';
 const description = `โปรเน็ต AIS เติมเงินสำหรับไปเที่ยวต่างจังหวัด วันหยุดยาว 3 วัน ${main.price} บาท 5G ไม่อั้น เลือกตามจำนวนวันเที่ยว พร้อมเช็กลิสต์ก่อนเดินทางและรหัสกดสมัครทันที`;
 
 const faq: [string, string][] = [
@@ -65,18 +70,20 @@ const schema = [
   <section class="hero">
     <div class="hero-text">
       <span class="badge">🧳 เที่ยวต่างจังหวัด · วันหยุดยาว</span>
-      <h1>เที่ยวให้สุด <em>เน็ตไม่หมดกลางทริป</em></h1>
-      <p class="tag">เปิดแผนที่ เรียกรถ ลงรูป ไลฟ์ได้ตลอดทาง สมัครโปรเน็ตไม่อั้นครั้งเดียว ใช้ได้จนกลับถึงบ้าน</p>
-      <ul class="chips"><li>ไม่จำกัดปริมาณ</li><li>ไม่ลดสปีด</li><li>5G</li><li>ไม่ต้องโหลดแอป</li></ul>
+      <h1>โปรเน็ต AIS ไปเที่ยว <em>เลือกตามจำนวนวัน</em></h1>
+      <p class="tag">เลือกแพ็กเติมเงินสำหรับเที่ยวในไทย เทียบราคา ระยะเวลา และความเร็วก่อนกดสมัคร</p>
+      <nav class="trip-nav" aria-label="เลือกจำนวนวันเที่ยว">
+        {groups.map((g) => <a href={`#${g.id}`} data-trip-days={g.id}>{g.label}</a>)}
+      </nav>
     </div>
     <div class="offer dialbox">
-      <span class="o-lb">ขายดีช่วงวันหยุดยาว</span>
+      <span class="o-lb">แนะนำสำหรับทริป 3 วัน</span>
       <div class="o-price"><small>฿</small>{main.price}</div>
       <div class="o-meta">{main.days} วัน · 5G {speedLabel(main.mbps)} ไม่อั้น · เฉลี่ย {perDay(main)} บาท/วัน</div>
       {main.bonus && <ul class="o-bonus">{main.bonus.map((b) => <li>{b}</li>)}</ul>}
       <code class="o-code dial">{ussd(main.code)}</code>
       <a class="o-btn" href={telHref(main.code)} data-pkg={main.code}>กดสมัครเลย</a>
-      <div class="o-tax">ถูกกว่ากดรายวัน {daily.price} บาท 3 ครั้ง {save} บาท · ราคารวมภาษี</div>
+      <div class="o-tax">AIS เติมเงิน · ราคารวม VAT · สิทธิ์ขึ้นกับเบอร์</div>
     </div>
   </section>
 
@@ -87,21 +94,29 @@ const schema = [
     <div><span>🚕</span><b>เรียกรถไม่ได้</b><small>เน็ตหมดหน้าสถานี เรียก Grab / Bolt ไม่ได้</small></div>
     <div><span>👫</span><b>เพื่อนขอแชร์เน็ต</b><small>แชร์ฮอตสปอตทีไร เน็ตช้าทั้งรถ</small></div>
   </div>
-  <p class="fix">โปรเน็ตไม่อั้นแก้ได้ทุกข้อ <b>ไม่ต้องนับ GB</b> ไม่ต้องกลัวหมดก่อนกลับ เลือกตามจำนวนวันที่ไปเที่ยวได้เลย</p>
+  <p class="fix">เลือกโปรไม่อั้นให้ครอบคลุมวันเดินทาง ความเร็วจริงขึ้นกับสัญญาณและจำนวนอุปกรณ์ที่ใช้พร้อมกัน</p>
 
   <h2>เลือกโปรตามจำนวนวันเที่ยว</h2>
-  <div class="trips">
-    {trips.map((p) => (
+  <p class="trip-note">สำหรับ AIS เติมเงินในไทย ราคาที่แสดงรวม VAT แล้ว สิทธิ์สมัครขึ้นกับเบอร์ ใช้ซิม AIS ที่ต้องการสมัครและรอ SMS ยืนยันจาก AIS ก่อนใช้แพ็ก</p>
+  {groups.map((g) => (
+    <section id={g.id} class="trip-group" aria-labelledby={`${g.id}-title`}>
+      <h3 id={`${g.id}-title`}>{g.label}</h3>
+      {g.max === 7 && <p class="trip-note">แนะนำแพ็กอายุ 7 วันสำหรับทริป 5–7 วัน ราคาคิดเต็มแพ็ก 7 วัน</p>}
+      <div class="trips">
+    {trips.filter((p) => p.days >= g.min && p.days <= g.max).map((p) => (
       <div class:list={['tp dialbox', { hot: p.hot }]}>
         <span class="lb">{p.hot ? '⭐ ' : ''}{p.trip}</span>
         <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net}</div>
         <p>{p.why}</p>
+        {p.bonus && <ul class="o-bonus">{p.bonus.map((b) => <li>{b}</li>)}</ul>}
         <code class="dial">{ussd(p.code)}</code>
-        <a class="go" href={telHref(p.code)} data-pkg={p.code}>กดสมัคร</a>
+        <a class="go" href={telHref(p.code)} data-pkg={p.code} aria-label={`สมัคร AIS ${p.days} วัน ${p.price} บาท ${speedLabel(p.mbps)}`}>กดสมัคร AIS</a>
       </div>
     ))}
-  </div>
+      </div>
+    </section>
+  ))}
 
   <h2>ได้เน็ตแล้ว จองที่พักและที่เที่ยวหรือยัง?</h2>
   <p class="adnote">ส่วนนี้มีลิงก์พันธมิตร (โฆษณา)</p>
@@ -165,10 +180,23 @@ const schema = [
   <p class="small">ราคาและเงื่อนไขตรวจสอบ {SITE.updated} ตรวจราคาใน SMS ยืนยันก่อนสมัครทุกครั้ง · เว็บนี้ไม่ใช่เว็บไซต์ทางการของ AIS · ลิงก์ในส่วนที่มีป้าย "โฆษณา" เป็นลิงก์พันธมิตร เว็บอาจได้ค่าตอบแทนเมื่อมีการจอง โดยราคาของคุณไม่เปลี่ยน</p>
 
   <div class="sticky">
-    <div><b>{main.price} บาท</b> / {main.days} วัน · 5G ไม่อั้น</div>
-    <a href={telHref(main.code)} data-pkg={main.code}>กดสมัคร</a>
+    <div>โปรเน็ต AIS สำหรับทริปของคุณ</div>
+    <a href="#trip-1-day" data-trip-days="trip-1-day">เทียบแพ็ก</a>
   </div>
 </Base>
+
+<script is:inline>
+  document.querySelectorAll('[data-trip-days]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'travel_package_view_click', {
+          trip_group: link.dataset.tripDays,
+          page: location.pathname,
+        });
+      }
+    });
+  });
+</script>
 
 <style>
   .crumb { font-size: .85rem; color: var(--muted); margin: 10px 0 6px; }
@@ -181,8 +209,6 @@ const schema = [
   .hero h1 { font-size: 1.8rem; margin: 12px 0 8px; line-height: 1.3; }
   .hero h1 em { font-style: normal; color: #fff3b0; display: block; }
   .tag { margin: 0; font-size: 1.02rem; color: rgba(255,255,255,.95); }
-  .chips { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips li { font-size: .8rem; background: rgba(255,255,255,.18); padding: 3px 10px; border-radius: 999px; }
   .offer { background: #fff; color: var(--ink); border-radius: 18px; padding: 18px; box-shadow: 0 16px 30px -18px rgba(10,40,70,.6); display: grid; gap: 4px; }
   .o-lb { justify-self: start; font-size: .75rem; font-weight: 600; color: #fff; background: var(--hot); padding: 2px 10px; border-radius: 999px; }
   .o-price { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
@@ -201,6 +227,12 @@ const schema = [
   .pains small { color: var(--muted); }
   .fix { margin-top: 14px; background: var(--lime-soft); border-left: 4px solid var(--lime); border-radius: 0 14px 14px 0; padding: 12px 16px; }
 
+  .trip-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .trip-nav a { display: inline-block; padding: 10px 14px; border-radius: 10px; background: #fff; color: #164f70; font-weight: 700; }
+  .trip-group { margin: 18px 0 24px; scroll-margin-top: 76px; }
+  .trip-group h3 { margin-bottom: 6px; }
+  .trip-group:target h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .trip-note { color: var(--muted); }
   .trips { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
   .tp { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 6px; box-shadow: var(--shadow); align-content: start; }
   .tp.hot { border: 2px solid var(--lime); background: linear-gradient(180deg, var(--lime-soft), var(--card) 40%); }
