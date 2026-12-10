@@ -25,6 +25,10 @@ const { meta, mod, slug } = post;
 const path = `/blog/${slug}/`;
 const cat = catOf(post);
 const C = CATEGORIES[cat];
+const travelOfferPilot = cat === 'travel' && [
+  'bangkok-travel-guide', 'chiang-mai-travel-guide', 'phuket-travel-guide',
+  'kanchanaburi-one-day', 'how-many-gb-for-3-day-trip',
+].includes(slug);
 const html: string = expandPost((await mod.compiledContent()).replace(/<img /g, '<img loading="lazy" decoding="async" width="1200" height="675" '));
 const summary = expandPost(meta.summary);
 const faq = meta.faq?.map(([q, a]) => [expandPost(q), expandPost(a)] as [string, string]);
@@ -84,6 +88,17 @@ const schema = [
 
     <div class="prose">
       <Fragment set:html={firstHalf} />
+      {travelOfferPilot && (
+        <aside class="answer" aria-label="โปรเน็ต AIS ตามจำนวนวันเที่ยว">
+          <b>เตรียมเน็ต AIS ก่อนออกเดินทาง</b>
+          <p>เลือกตามจำนวนวัน แล้วเทียบราคาและความเร็วก่อนสมัคร</p>
+          <ul>
+            <li><a href="/travel/#trip-1-day" data-trip-offer="trip-1-day">ดูโปร AIS สำหรับเที่ยววันเดียว</a></li>
+            <li><a href="/travel/#trip-2-3-days" data-trip-offer="trip-2-3-days">ดูโปร AIS สำหรับทริป 2–3 วัน</a></li>
+            <li><a href="/travel/#trip-5-7-days" data-trip-offer="trip-5-7-days">ดูโปร AIS สำหรับทริป 5–7 วัน</a></li>
+          </ul>
+        </aside>
+      )}
       {cat === 'students' ? <StudentCta /> : cat === 'guide' ? <GuideCta /> : cat === 'travel' ? <GuideCta heading="เลือกโปรเน็ตไม่อั้นสำหรับทริปนี้" codes={['7721', '7629', '7789']} /> : <NewSimCta />}
       <Fragment set:html={secondHalf} />
       {TRIP_BLOG_POSTS.includes(slug) && <TripAd />}
@@ -130,6 +145,20 @@ const schema = [
     <a href={telHref(pick.code)} data-pkg={pick.code} aria-label={`สมัคร ${ussd(pick.code)}`}>กดสมัคร</a>
     </>)}
   </div>
+  {travelOfferPilot && (
+    <script is:inline>
+      document.querySelectorAll('[data-trip-offer]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'travel_package_view_click', {
+              trip_group: link.dataset.tripOffer,
+              page: location.pathname,
+            });
+          }
+        });
+      });
+    </script>
+  )}
 </Base>
 
 <style>
