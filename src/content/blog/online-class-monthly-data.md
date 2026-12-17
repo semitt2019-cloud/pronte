@@ -18,7 +18,7 @@ related:
   - ["TikTok 1 ชั่วโมงใช้เน็ตกี่ GB", "/blog/tiktok-data-usage/"]
   - ["12 วิธีประหยัดเน็ตมือถือสำหรับนักเรียน", "/blog/save-mobile-data-students/"]
 sources:
-  - ["Zoom bandwidth requirements", "https://learn.winona.edu/wiki/Zoom_bandwidth_requirements"]
+  - ["Zoom: Bandwidth requirements (Zoom Workplace system requirements)", "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060748"]
   - ["WhistleOut: How much data does YouTube use", "https://www.whistleout.com/CellPhones/Guides/How-Much-Data-Does-YouTube-Use"]
   - ["SlashGear: TikTok data usage per hour", "https://www.slashgear.com/1968580/tiktok-data-usage-per-hour/"]
 ---

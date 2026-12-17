@@ -61,7 +61,7 @@ nakhon-nayok.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 วันที่ถ่าย: ไม่ระบุในหน้า Wikimedia ที่ตรวจ
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 nakhon-pathom.jpg
 ชื่อเดิม: Phra Pathom Chedi - Day.jpg
@@ -133,7 +133,7 @@ lopburi.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 วันที่ถ่าย: ไม่ระบุในหน้า Wikimedia ที่ตรวจ
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1261 × 840 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 samut-prakan.jpg
 ชื่อเดิม: Ancient City (Muang Boran) in Samut Prakan Thailand by Don Ramey Logan.jpg
@@ -142,7 +142,7 @@ samut-prakan.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by/4.0/
 วันที่ถ่าย: ไม่ระบุในหน้า Wikimedia ที่ตรวจ
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 836 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 836 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 samut-songkhram.jpg
 ชื่อเดิม: Amphawa Floating Market 16a.jpg
@@ -326,7 +326,7 @@ buriram.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 วันที่ถ่าย: ไม่ระบุในหน้า Wikimedia ที่ตรวจ
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 960 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 960 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 chaiyaphum.jpg
 ชื่อเดิม: Thung_Kramang_Grassland,_Phu_Khiao_Wildlife_Sanctuary,_Thailand.jpg
@@ -362,7 +362,7 @@ loei.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 วันที่ถ่าย: ไม่ระบุในหน้า Wikimedia ที่ตรวจ
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 1920 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 1920 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 maha-sarakham.jpg
 ชื่อเดิม: Kham_Riang,_Kantharawichai_District,_Maha_Sarakham_44150,_Thailand_-_panoramio_(11).jpg
@@ -407,7 +407,7 @@ nong-bua-lamphu.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/3.0/
 วันที่ถ่าย: ไม่ระบุในหน้า Wikimedia ที่ตรวจ
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 1396 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 1396 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 nong-khai.jpg
 ชื่อเดิม: Mekong_in_Nong_Khai_2.jpg
@@ -494,14 +494,14 @@ thi-lo-su-tak.jpg
 ต้นทาง: https://commons.wikimedia.org/wiki/File:Thi_Lo_Su_Waterfall,_Umphang_Wildlife_Sanctuary,_Tak_Province,_Thailand.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 พิกเซล ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 prasat-sdok-kok-thom.jpg
 ชื่อเดิม: Prasat Sdok Kok Thom-007.jpg
 ผู้ถ่าย: Ddalbiez
 ต้นทาง: https://commons.wikimedia.org/wiki/File:Prasat_Sdok_Kok_Thom-007.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/3.0/
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 1920 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1067 × 1600 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 chanthaburi-phlio-waterfall.jpg
 ชื่อเดิม: Phlio Waterfall and rocky stream Chanthaburi.jpg
@@ -509,7 +509,7 @@ chanthaburi-phlio-waterfall.jpg
 ต้นทาง: https://commons.wikimedia.org/wiki/File:Phlio_Waterfall_and_rocky_stream_Chanthaburi.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 1956 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 916 × 1400 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 sing-buri-bang-rachan.jpg
 ชื่อเดิม: Singburi Monument of Bang Rachan Heroes 1.jpg
@@ -518,7 +518,7 @@ sing-buri-bang-rachan.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0
 วันที่ถ่าย: 2015-01-27
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 sisaket.jpg
 ชื่อเดิม: Prasat Sa Kamphaeng Yai-003.jpg
@@ -527,7 +527,7 @@ sisaket.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/3.0/
 วันที่ถ่าย: 2009-03-30
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 px จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 853 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 wat-lan-khuad.jpg
 ชื่อเดิม: WatLanKhuad Wall Mural Large.JPG
@@ -536,7 +536,7 @@ wat-lan-khuad.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0/
 วันที่ถ่าย: 2012-11-29
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 px จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 1925 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 phetchaburi-khao-luang-cave.jpg
 ชื่อเดิม: Khao Luang Cave, Phetchaburi.jpg
@@ -733,7 +733,7 @@ lampang-wat-phra-kaew-don-tao.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by-sa/4.0
 วันที่ถ่าย: 2015-10-23 11:09:28
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 px จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 1920 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 lamphun.jpg
 ชื่อเดิม: Wat Phra That Hariphunchai.jpg
@@ -751,7 +751,7 @@ lamphun-wat-chamadevi.jpg
 ใบอนุญาต: https://creativecommons.org/licenses/by/4.0
 วันที่ถ่าย: 2026-07-28 09:57:38
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 px จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 1707 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 nan.jpg
 ชื่อเดิม: 2013 Wat Phumin Nan.jpg

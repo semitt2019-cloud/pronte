@@ -9,6 +9,7 @@ import { POSTS, thaiDate } from '../lib/blog';
 import { CODASHOP } from '../data/affiliates';
 import { ussd, telHref, SITE } from '../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
 const path = '/games/';
 const picks = gamePkgs();
@@ -57,7 +58,7 @@ const schema = [
     {picks.map((p) => (
       <div class="pk dialbox">
         <span class="lb">{p.label}</span>
-        <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
+        <div class="pr"><b>{formatBaht(p.price)}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net}</div>
         <p>{p.why}</p>
         <code class="dial">{ussd(p.code)}</code>

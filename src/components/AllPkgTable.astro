@@ -2,6 +2,7 @@
 // ตารางโปรเน็ตทั้งหมดแบบย่อ แยกตามจำนวนวัน (กดสมัครได้ทุกแถว)
 import { byDays, speedLabel } from '../data/ais';
 import { ussd, telHref } from '../config';
+import { formatBaht } from '../lib/money';
 
 const groups: [number, string, string][] = [
   [1, 'รายวัน (1 วัน)', '/ais-1-day/'],
@@ -18,7 +19,7 @@ const groups: [number, string, string][] = [
       <div class="rows">
         {byDays(d).map((p) => (
           <div class="r">
-            <div class="pr"><b>{p.price}฿</b><small>{p.days} วัน</small></div>
+            <div class="pr"><b>{formatBaht(p.price)}฿</b><small>{p.days} วัน</small></div>
             <div class="sp"><a href={`/packages/${p.code}/`}><b>เน็ตไม่อั้น {speedLabel(p.mbps)}</b></a><small>{p.net}{p.bonus?.length ? ' · มีของแถม' : ''}</small></div>
             <code>{ussd(p.code)}</code>
             <a class="go" href={telHref(p.code)} data-pkg={p.code}>กดสมัคร</a>

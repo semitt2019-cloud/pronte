@@ -1,6 +1,7 @@
 ---
-import { SITE, GA_ID } from '../config';
+import { SITE, GA_ID, CONTACT, lineHref } from '../config';
 import AppShell from '../components/AppShell.astro';
+import { documentTitle, metaDescription } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -9,11 +10,14 @@ interface Props {
   image?: string; // รูปตอนแชร์ลิงก์ (1200x630)
   ogType?: string; // website | article
   keywords?: string;
+  noindex?: boolean;
 }
-const { title, description, schema = [], image = '/og/default.jpg', ogType = 'website', keywords } = Astro.props;
+const { title, description, schema = [], image = '/og/default.jpg', ogType = 'website', keywords, noindex = false } = Astro.props;
 const ogImage = new URL(image, Astro.site ?? SITE.url).href;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
-const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${SITE.name}`;
+const fullTitle = documentTitle(title, Astro.url.pathname);
+const metaDesc = metaDescription(description);
+const line = lineHref();
 
 const nav = [
   ['/', 'โปรทั้งหมด'],
@@ -35,7 +39,8 @@ const path = Astro.url.pathname;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={metaDesc} />
+  {noindex && <meta name="robots" content="noindex" />}
   {keywords && <meta name="keywords" content={keywords} />}
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="th" href={canonical} />
@@ -44,14 +49,14 @@ const path = Astro.url.pathname;
   <meta property="og:locale" content="th_TH" />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={metaDesc} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:description" content={metaDesc} />
   <meta name="twitter:image" content={ogImage} />
   <meta name="theme-color" content="#8dc63f" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -62,9 +67,8 @@ const path = Astro.url.pathname;
   <meta name="apple-mobile-web-app-title" content="โปรเน็ตสุดคุ้ม" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="sitemap" href="/sitemap-index.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/prompt-thai-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/prompt-latin-700.woff2" as="font" type="font/woff2" crossorigin />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
   {GA_ID && (
     <>
@@ -125,6 +129,12 @@ const path = Astro.url.pathname;
         {SITE.name}
       </a>
       <p>รวบรวมโปรเน็ตมือถือเติมเงิน ไม่อั้น ไม่ลดสปีด อัปเดตราคาทุกเดือน</p>
+      {line && (
+        <p class="contact">
+          <a class="line" href={line} target="_blank" rel="noopener">ทัก LINE {CONTACT.lineId}</a>
+          <span>แจ้งข้อมูลผิดหรือสอบถามได้ที่นี่</span>
+        </p>
+      )}
       <p class="flinks">
         <a href="/packages/">โปรเน็ตมือถือ</a>
         <a href="/ais-new-sim/">เปิดซิมใหม่ AIS</a>
@@ -156,6 +166,46 @@ const path = Astro.url.pathname;
 </html>
 
 <style is:global>
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url('/fonts/prompt-latin-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url('/fonts/prompt-thai-400.woff2') format('woff2');
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 500; font-display: swap;
+    src: url('/fonts/prompt-latin-500.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 500; font-display: swap;
+    src: url('/fonts/prompt-thai-500.woff2') format('woff2');
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 600; font-display: swap;
+    src: url('/fonts/prompt-latin-600.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 600; font-display: swap;
+    src: url('/fonts/prompt-thai-600.woff2') format('woff2');
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url('/fonts/prompt-latin-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Prompt'; font-style: normal; font-weight: 700; font-display: swap;
+    src: url('/fonts/prompt-thai-700.woff2') format('woff2');
+    unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+  }
   :root {
     --bg: #ffffff;
     --card: #ffffff;
@@ -277,6 +327,9 @@ const path = Astro.url.pathname;
   .foot { background: linear-gradient(180deg, #eef7e1, #e3f1cf); color: var(--ink); padding: 32px 0 40px; font-size: .92rem; }
   .foot .logo { color: var(--ink); margin-bottom: 8px; }
   .foot p { margin: 8px 0; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .contact .line { display: inline-block; background: #06c755; color: #fff; text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 999px; }
+  .contact span { color: var(--muted); font-size: .85rem; }
   .flinks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .flinks a { color: var(--lime-ink); text-decoration: none; }
   .disc { font-size: .8rem; color: var(--muted); border-top: 1px solid rgba(59,122,18,.15); padding-top: 14px; margin-top: 16px !important; }

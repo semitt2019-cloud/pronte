@@ -30,7 +30,7 @@ export const AGENT_CODE = '441605';
 //  lineUrl = ลิงก์ LINE OA (lin.ee/...)  หรือ line = LINE ID   phone = เบอร์โทร (ถ้ามี)
 //  shipping = ค่าส่งต่อเบอร์ (บาท)  shipBy = วิธีส่ง
 // ------------------------------------------------------------
-export const CONTACT = { lineUrl: 'https://lin.ee/NUUnkjx', line: '', phone: '', shipping: 30, shipBy: 'EMS' };
+export const CONTACT = { lineUrl: 'https://lin.ee/NUUnkjx', lineId: '@217mhrld', line: '', phone: '', shipping: 30, shipBy: 'EMS' };
 export function lineHref(): string {
   if (CONTACT.lineUrl) return CONTACT.lineUrl;
   const id = CONTACT.line.trim();

@@ -1,13 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../config';
+import { SITE, CONTACT, lineHref } from '../config';
+import { breadcrumb } from '../lib/seo';
+
+const line = lineHref();
+const description = `${SITE.name} คือเว็บรวมโปรเน็ตมือถือเติมเงิน ช่วยเลือกโปรให้ตรงกับการใช้งาน อัปเดตราคาทุกเดือน หากพบข้อมูลผิด แจ้งได้ทาง LINE`;
+const schema = [
+  breadcrumb([['หน้าแรก', '/'], ['เกี่ยวกับเรา', '/about/']]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `เกี่ยวกับ ${SITE.name}`,
+    url: new URL('/about/', SITE.url).href,
+    description,
+    inLanguage: 'th-TH',
+    mainEntity: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+      logo: new URL('/icons/icon-512.png', SITE.url).href,
+      ...(line ? { sameAs: [line] } : {}),
+    },
+  },
+];
 ---
-<Base title="เกี่ยวกับเรา" description={`${SITE.name} คือเว็บรวมโปรเน็ตมือถือเติมเงิน ช่วยเลือกโปรให้ตรงกับการใช้งาน อัปเดตราคาทุกเดือน`}>
+<Base title="เกี่ยวกับเรา" description={description} schema={schema}>
   <h1>เกี่ยวกับ {SITE.name}</h1>
   <p>{SITE.name} รวบรวมโปรเน็ตมือถือเติมเงินแบบไม่จำกัดปริมาณ และอธิบายว่าความเร็วแต่ละระดับใช้ทำอะไรได้ เพื่อให้คุณเลือกโปรที่พอดีกับการใช้งาน ไม่จ่ายเกินจำเป็น</p>
   <h2>เราได้รายได้จากอะไร</h2>
   <p>เมื่อคุณสมัครโปรผ่านรหัสบนเว็บนี้ เราอาจได้รับค่าแนะนำจากผู้ให้บริการ โดย<strong>ราคาที่คุณจ่ายเท่าเดิม</strong> เงินถูกหักจากยอดเงินในซิมของคุณโดยตรง เราไม่ขอข้อมูลส่วนตัว และไม่รับโอนเงินใด ๆ</p>
   <h2>ข้อสงวนสิทธิ์</h2>
-  <p>เว็บไซต์นี้ไม่ใช่เว็บไซต์ทางการของ AIS ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยผู้ให้บริการ โปรดตรวจสอบราคาใน SMS ยืนยันทุกครั้ง หากพบข้อมูลผิด แจ้งเราได้ทันที</p>
+  <p>เว็บไซต์นี้ไม่ใช่เว็บไซต์ทางการของ AIS ราคาและเงื่อนไขอาจเปลี่ยนแปลงโดยผู้ให้บริการ โปรดตรวจสอบราคาใน SMS ยืนยันทุกครั้ง หากพบข้อมูลผิด แจ้งเราได้ทันทีทาง LINE</p>
+  {line && <p><a class="line" href={line} target="_blank" rel="noopener">แจ้งข้อมูลผิดทาง LINE {CONTACT.lineId}</a></p>}
   <p class="small">ข้อมูลอัปเดตล่าสุด {SITE.updated}</p>
 </Base>
+
+<style>
+  .line { display: inline-block; background: #06c755; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 12px; }
+</style>

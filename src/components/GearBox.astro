@@ -3,6 +3,7 @@
 import { SHOPEE } from '../data/affiliates';
 import { AIS, speedLabel } from '../data/ais';
 import { ussd, telHref } from '../config';
+import { formatBaht } from '../lib/money';
 
 const pk = AIS.find((p) => p.code === '7211')!;
 const pk3 = AIS.find((p) => p.code === '7720')!;
@@ -16,7 +17,7 @@ const pk3 = AIS.find((p) => p.code === '7720')!;
   </div>
   <p class="src">ค้นหาและเทียบราคาบน Shopee</p>
   <div class="pk dialbox">
-    <span>แชร์ให้หลายเครื่อง ควรใช้ <b>{speedLabel(pk.mbps)}</b> ขึ้นไป: {pk3.price}฿/{pk3.days} วัน หรือ {pk.price}฿/{pk.days} วัน</span>
+    <span>แชร์ให้หลายเครื่อง ควรใช้ <b>{speedLabel(pk.mbps)}</b> ขึ้นไป: {formatBaht(pk3.price)}฿/{pk3.days} วัน หรือ {formatBaht(pk.price)}฿/{pk.days} วัน</span>
     <code class="dial">{ussd(pk.code)}</code>
     <a class="go" href={telHref(pk.code)} data-pkg={pk.code}>กดสมัคร {pk.days} วัน</a>
   </div>

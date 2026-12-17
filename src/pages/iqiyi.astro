@@ -6,6 +6,7 @@ import { AIS, perDay, speedLabel, type Pkg } from '../data/ais';
 import { IQIYI } from '../data/affiliates';
 import { ussd, telHref, SITE } from '../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
 const path = '/iqiyi/';
 const get = (code: string): Pkg => {
@@ -91,7 +92,7 @@ const schema = [
     {picks.map((p) => (
       <div class="pk dialbox">
         <span class="lb">{p.label}</span>
-        <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
+        <div class="pr"><b>{formatBaht(p.price)}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net} · เฉลี่ย {perDay(p)}฿/วัน</div>
         <p>{p.why}</p>
         <code class="dial">{ussd(p.code)}</code>

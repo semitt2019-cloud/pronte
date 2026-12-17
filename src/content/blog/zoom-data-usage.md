@@ -18,7 +18,7 @@ related:
   - ["เรียนออนไลน์ทั้งเดือนใช้เน็ตกี่ GB", "/blog/online-class-monthly-data/"]
   - ["ความเร็วเน็ตแต่ละระดับใช้ทำอะไรได้", "/speed-guide/"]
 sources:
-  - ["Zoom bandwidth requirements (สรุปโดย Winona State University)", "https://learn.winona.edu/wiki/Zoom_bandwidth_requirements"]
+  - ["Zoom: Bandwidth requirements (Zoom Workplace system requirements)", "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060748"]
 ---
 
 เรียนออนไลน์ทั้งวันผ่าน Zoom แล้วเน็ตหมดเร็ว เป็นปัญหาที่นักเรียนนักศึกษาเจอบ่อย คำถามคือ **Zoom ใช้เน็ตกี่ GB ต่อชั่วโมง** บทความนี้คำนวณจากความเร็วที่ Zoom กำหนดไว้เอง เพื่อให้วางแผนเลือกโปรเน็ตได้ถูก
