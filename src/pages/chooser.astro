@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import { AIS } from '../data/ais';
 import { ussd, telHref } from '../config';
 import { breadcrumb } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
-const data = AIS.map((p) => ({ ...p, ussd: ussd(p.code), href: telHref(p.code) }));
+const data = AIS.map((p) => ({ ...p, ussd: ussd(p.code), href: telHref(p.code), priceText: formatBaht(p.price) }));
 const title = 'ช่วยเลือกโปรเน็ต AIS ตอบ 3 ข้อ รู้เลยโปรไหนคุ้ม';
 const description = 'ไม่รู้จะเลือกโปรเน็ต AIS โปรไหนดี ตอบ 3 คำถามเรื่องการใช้งาน จำนวนวัน และงบประมาณ แล้วรับโปรที่คุ้มที่สุดพร้อมรหัสกดสมัคร';
 ---
@@ -62,7 +63,7 @@ const description = 'ไม่รู้จะเลือกโปรเน็�
       out.innerHTML = list.slice(0, 3).map((p, i) => `
         <div class="res${i === 0 ? ' best' : ''}">
           ${i === 0 ? '<span class="tag">คุ้มที่สุด</span>' : ''}
-          <div class="row"><b>${p.price} บาท / ${p.days} วัน</b><span>${p.net} ${sp(p.mbps)}</span></div>
+          <div class="row"><b>${p.priceText} บาท / ${p.days} วัน</b><span>${p.net} ${sp(p.mbps)}</span></div>
           ${(p.bonus || []).map((b) => `<div class="bn">+ ${esc(b)}</div>`).join('')}
           <div class="row act"><span class="dialbox"><code class="dial">${esc(p.ussd)}</code></span><a class="btn" href="${p.href}">กดสมัคร</a></div>
         </div>`).join('');

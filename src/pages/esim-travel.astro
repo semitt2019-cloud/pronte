@@ -7,6 +7,7 @@ import { AIS, speedLabel, type Pkg } from '../data/ais';
 import { AIRALO, TRAVESIM } from '../data/affiliates';
 import { ussd, telHref, SITE } from '../config';
 import { faqSchema, breadcrumb } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
 const path = '/esim-travel/';
 const get = (code: string): Pkg => {
@@ -114,7 +115,7 @@ const schema = [
         <thead><tr><th>จำนวนวัน</th><th>ราคา</th><th>เน็ตมือถือ</th><th>แชร์ฮอตสปอต</th></tr></thead>
         <tbody>
           {TRAVESIM.nihon.plans.map((p) => (
-            <tr><td>{p.days} วัน</td><td><b>{p.price.toLocaleString('th-TH')} บาท</b></td><td>ไม่อั้น</td><td>สูงสุด {p.hotspot}</td></tr>
+            <tr><td>{p.days} วัน</td><td><b>{formatBaht(p.price)} บาท</b></td><td>ไม่อั้น</td><td>สูงสุด {p.hotspot}</td></tr>
           ))}
         </tbody>
       </table>
@@ -142,7 +143,7 @@ const schema = [
     {picks.map((p) => (
       <div class="pk dialbox">
         <span class="lb">{p.when}</span>
-        <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
+        <div class="pr"><b>{formatBaht(p.price)}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net}</div>
         <p>{p.why}</p>
         <code class="dial">{ussd(p.code)}</code>

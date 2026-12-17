@@ -14,6 +14,7 @@ import { POSTS, readMinutes, thaiDate, CATEGORIES, catOf, type Post } from '../.
 import { faqSchema, breadcrumb } from '../../lib/seo';
 import { expandPost } from '../../lib/post-tokens';
 import { SITE } from '../../config';
+import { shareImage } from '../../lib/share-image';
 import { NEW_SIM } from '../../data/newsim';
 import { ussd, telHref } from '../../config';
 
@@ -41,7 +42,7 @@ const cut = Math.min(3, parts.length);
 const firstHalf = parts.slice(0, cut).join('');
 const secondHalf = parts.slice(cut).join('');
 
-const image = meta.image ?? `/og/blog/${slug}.jpg`;
+const image = shareImage(slug, meta.image);
 const same = POSTS.filter((p) => catOf(p) === cat);
 const idx = same.findIndex((p) => p.slug === slug);
 const others = [1, 2, 3, 4].map((k) => same[(idx + k) % same.length]).filter((p, i, a) => p.slug !== slug && a.indexOf(p) === i);

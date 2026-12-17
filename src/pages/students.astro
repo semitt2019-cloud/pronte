@@ -8,11 +8,12 @@ import { speedLabel } from '../data/ais';
 import { POSTS, thaiDate } from '../lib/blog';
 import { ussd, telHref, SITE } from '../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
 const path = '/students/';
 const picks = studentPkgs();
 const posts = POSTS.filter((p) => p.meta.category === 'students');
-const title = 'โปรเน็ตนักเรียน นักศึกษา AIS เติมเงิน คุ้มสุด เริ่มวันละไม่ถึง 14 บาท';
+const title = 'โปรเน็ตนักเรียน AIS เริ่มวันละไม่ถึง 14 บาท';
 const description = 'รวมโปรเน็ต AIS สำหรับนักเรียน นักศึกษา เรียนออนไลน์ ดู TikTok YouTube เล่นเกม เลือกตามการใช้งานและงบ พร้อมตารางเน็ตที่ใช้ต่อชั่วโมง และบทความประหยัดเน็ต';
 
 const faq: [string, string][] = [
@@ -52,7 +53,7 @@ const schema = [
     {picks.map((p) => (
       <div class="pk dialbox">
         <span class="lb">{p.label}</span>
-        <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
+        <div class="pr"><b>{formatBaht(p.price)}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net}</div>
         <p>{p.why}</p>
         <code class="dial">{ussd(p.code)}</code>

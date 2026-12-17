@@ -1,6 +1,7 @@
 ---
 import { ussd, telHref } from '../config';
 import { type Pkg, perDay, speedLabel } from '../data/ais';
+import { formatBaht } from '../lib/money';
 
 interface Props { p: Pkg }
 const { p } = Astro.props;
@@ -10,7 +11,7 @@ const code = ussd(p.code);
   {p.popular && <span class="ribbon">ยอดนิยม</span>}
   <div class="head">
     <div>
-      <div class="price"><small>฿</small>{p.price.toLocaleString('th-TH')}</div>
+      <div class="price"><small>฿</small>{formatBaht(p.price)}</div>
       <div class="dur">{p.days} วัน{p.days === 1 ? ' (24 ชม.)' : ''} · เฉลี่ย {perDay(p)} บาท/วัน</div>
     </div>
     <div class="speed">
@@ -57,7 +58,7 @@ const code = ussd(p.code);
     text-align: center; background: var(--lime-soft); color: var(--lime-ink); border-radius: 12px; border: 1px solid #d6ebb8;
     padding: 7px 12px 8px; line-height: 1.15; flex: none; min-width: 84px;
   }
-  .speed .net { display: block; font-size: .68rem; letter-spacing: 1px; color: #6aa62c; font-weight: 600; }
+  .speed .net { display: block; font-size: .68rem; letter-spacing: 1px; color: var(--lime-ink); font-weight: 600; }
   .speed b { font-size: 1.05rem; font-weight: 600; }
   ul { margin: 14px 0 16px; padding: 0; list-style: none; font-size: .92rem; flex: 1; }
   li { position: relative; padding-left: 22px; margin: 4px 0; }

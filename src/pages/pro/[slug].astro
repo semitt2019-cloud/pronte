@@ -8,6 +8,7 @@ import { AIS, perDay, speedLabel, type Pkg } from '../../data/ais';
 import { SALES, USES, useLevel, salesByCode, type SalesPage } from '../../data/sales';
 import { ussd, telHref, SITE } from '../../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../../lib/seo';
+import { formatBaht } from '../../lib/money';
 
 export function getStaticPaths() {
   return SALES.map((s) => {
@@ -21,6 +22,7 @@ const { s, pkg } = Astro.props as { s: SalesPage; pkg: Pkg };
 const href = telHref(pkg.code);
 const code = ussd(pkg.code);
 const pd = perDay(pkg);
+const priceLabel = formatBaht(pkg.price);
 
 // ---- เปรียบเทียบอัตโนมัติจากข้อมูลจริง ----
 // 1) ถ้าซื้อโปรรายวันความเร็วเท่ากันซ้ำ ๆ
@@ -61,7 +63,7 @@ const lvl = ['ไม่แนะนำ', 'พอได้', 'สบาย'];
 ---
 <Base title={s.title} description={s.description} schema={schema}>
   <nav class="crumb" aria-label="breadcrumb">
-    <a href="/">หน้าแรก</a> › <a href={`/ais-${pkg.days}-day/`}>โปร {pkg.days} วัน</a> › <span>{pkg.price} บาท</span>
+    <a href="/">หน้าแรก</a> › <a href={`/ais-${pkg.days}-day/`}>โปร {pkg.days} วัน</a> › <span>{priceLabel} บาท</span>
   </nav>
 
   <section class="hero">
@@ -71,7 +73,7 @@ const lvl = ['ไม่แนะนำ', 'พอได้', 'สบาย'];
       <p class="tag">{s.tagline}</p>
     </div>
     <div class="offer">
-      <div class="o-price"><small>฿</small>{pkg.price.toLocaleString('th-TH')}</div>
+      <div class="o-price"><small>฿</small>{priceLabel}</div>
       <div class="o-meta">{pkg.days} วัน · {speedLabel(pkg.mbps)} · เฉลี่ย {pd} บาท/วัน</div>
       {pkg.bonus && <ul class="o-bonus">{pkg.bonus.map((b) => <li>{b}</li>)}</ul>}
       <span class="dialbox"><code class="o-code">{code}</code></span>
@@ -82,11 +84,11 @@ const lvl = ['ไม่แนะนำ', 'พอได้', 'สบาย'];
 
   <p class="intro">{s.intro}</p>
 
-  <h2>สรุปโปร {pkg.price} บาท</h2>
+  <h2>สรุปโปร {priceLabel} บาท</h2>
   <div class="tbl">
     <table>
       <tbody>
-        <tr><th scope="row">ราคา</th><td>{pkg.price.toLocaleString('th-TH')} บาท (รวมภาษี)</td></tr>
+        <tr><th scope="row">ราคา</th><td>{priceLabel} บาท (รวมภาษี)</td></tr>
         <tr><th scope="row">ระยะเวลา</th><td>{pkg.days} วัน{pkg.days <= 2 ? ` (${pkg.days * 24} ชั่วโมง)` : ''}</td></tr>
         <tr><th scope="row">ความเร็ว</th><td>{pkg.net} {speedLabel(pkg.mbps)} ไม่จำกัดปริมาณ ไม่ลดสปีด</td></tr>
         <tr><th scope="row">ของแถม</th><td>{pkg.bonus ? pkg.bonus.join(', ') : '–'}</td></tr>
@@ -120,17 +122,17 @@ const lvl = ['ไม่แนะนำ', 'พอได้', 'สบาย'];
   <p class="verdict">{s.verdict}</p>
   <ul class="facts">
     {dailyTotal > 0 && (
-      <li>ถ้าซื้อโปรรายวัน {daily.net} {speedLabel(daily.mbps)} ({daily.price} บาท) ครบ {pkg.days} วัน จะจ่าย {dailyTotal.toLocaleString('th-TH')} บาท
-        {dailyTotal > pkg.price ? <> · <strong>โปรนี้ประหยัดกว่า {(dailyTotal - pkg.price).toLocaleString('th-TH')} บาท</strong></> : null}</li>
+      <li>ถ้าซื้อโปรรายวัน {daily.net} {speedLabel(daily.mbps)} ({formatBaht(daily.price)} บาท) ครบ {pkg.days} วัน จะจ่าย {formatBaht(dailyTotal)} บาท
+        {dailyTotal > pkg.price ? <> · <strong>โปรนี้ประหยัดกว่า {formatBaht(dailyTotal - pkg.price)} บาท</strong></> : null}</li>
     )}
-    {faster && <li>เพิ่มอีก {Math.round((faster.price - pkg.price) * 100) / 100} บาท ได้ความเร็ว {faster.net} {speedLabel(faster.mbps)} ({faster.price} บาท / {faster.days} วัน)</li>}
-    {cheaper && <li>ถ้าอยากประหยัดกว่านี้ มีโปร {cheaper.price} บาท {cheaper.net} {speedLabel(cheaper.mbps)} ในระยะเวลาเท่ากัน</li>}
-    {longer && <li>ถ้าใช้ต่อเนื่อง โปร {longer.price} บาท {longer.days} วัน ความเร็วเท่ากัน เฉลี่ยเหลือวันละ {perDay(longer)} บาท</li>}
+    {faster && <li>เพิ่มอีก {formatBaht(faster.price - pkg.price)} บาท ได้ความเร็ว {faster.net} {speedLabel(faster.mbps)} ({formatBaht(faster.price)} บาท / {faster.days} วัน)</li>}
+    {cheaper && <li>ถ้าอยากประหยัดกว่านี้ มีโปร {formatBaht(cheaper.price)} บาท {cheaper.net} {speedLabel(cheaper.mbps)} ในระยะเวลาเท่ากัน</li>}
+    {longer && <li>ถ้าใช้ต่อเนื่อง โปร {formatBaht(longer.price)} บาท {longer.days} วัน ความเร็วเท่ากัน เฉลี่ยเหลือวันละ {perDay(longer)} บาท</li>}
   </ul>
 
-  <h2>วิธีสมัครโปร {pkg.price} บาท</h2>
+  <h2>วิธีสมัครโปร {priceLabel} บาท</h2>
   <ol class="steps">
-    <li><b>เช็กเงินในซิม</b> ต้องมีอย่างน้อย {pkg.price} บาท กด <code>*121#</code> แล้วโทรออก</li>
+    <li><b>เช็กเงินในซิม</b> ต้องมีอย่างน้อย {priceLabel} บาท กด <code>*121#</code> แล้วโทรออก</li>
     <li><b>กดรหัส</b> <code>{code}</code> แล้วโทรออก หรือกดปุ่ม "กดสมัครเลย" บนหน้านี้</li>
     <li><b>รอ SMS ยืนยัน</b> ตรวจราคาและระยะเวลาให้ตรง แล้วเริ่มใช้งานได้ทันที</li>
   </ol>
@@ -154,7 +156,7 @@ const lvl = ['ไม่แนะนำ', 'พอได้', 'สบาย'];
   </ul>
 
   <div class="sticky">
-    <div><b>{pkg.price} บาท</b> / {pkg.days} วัน · {speedLabel(pkg.mbps)}</div>
+    <div><b>{priceLabel} บาท</b> / {pkg.days} วัน · {speedLabel(pkg.mbps)}</div>
     <a href={href} data-pkg={pkg.code}>กดสมัคร</a>
   </div>
 </Base>

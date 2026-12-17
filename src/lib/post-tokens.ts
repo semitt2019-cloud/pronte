@@ -4,6 +4,7 @@ import { AIS, SPEED_GUIDE, byDays, perDay, speedLabel, type Pkg } from '../data/
 import { NEW_SIM, type NewSimPkg } from '../data/newsim';
 import { TRAVESIM } from '../data/affiliates';
 import { ussd } from '../config';
+import { formatBaht } from './money';
 
 const aisByCode = new Map(AIS.map((p) => [p.code, p]));
 const nsByCode = new Map(NEW_SIM.map((n) => [n.code, n]));
@@ -16,7 +17,7 @@ function esc(s: string): string {
 }
 
 function money(n: number): string {
-  return n.toLocaleString('th-TH', { maximumFractionDigits: 2 });
+  return formatBaht(n);
 }
 
 function requireAis(code: string): Pkg {

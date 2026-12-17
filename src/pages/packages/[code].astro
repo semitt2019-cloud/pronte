@@ -9,6 +9,7 @@ import { MY_STYLE, type MyStylePkg } from '../../data/mystyle';
 import { salesByCode } from '../../data/sales';
 import { ussd, telHref, SITE } from '../../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../../lib/seo';
+import { formatBaht } from '../../lib/money';
 
 type Item =
   | { kind: 'ais'; code: string; price: number; days: number; p: Pkg }
@@ -36,25 +37,25 @@ const ns = isNew ? it.n : null;
 const ms = it.kind === 'mystyle' ? it.m : null;
 const sp = salesByCode(it.code);
 const charge = ms ? ms.price : it.price;
-
 const spec = pk
   ? `${pk.net} ${speedLabel(pk.mbps)} ไม่อั้น`
   : ns
-    ? `เน็ตรวม ${ns.totalGB}GB`
+    ? `เน็ตรวม ${ns!.totalGB}GB`
     : ms!.duration;
+const priceLabel = formatBaht(charge ?? it.price);
 const title = ms
-  ? `แพ็ก MY STYLE AIS ${it.code} ${ms.title} ${ms.priceText}`
+  ? `แพ็ก MY STYLE ${it.code} ${ms.title}`
   : pk
-    ? `โปรเน็ต AIS ${it.code} ราคา ${it.price} บาท ${it.days} วัน ${spec}`
-    : `โปรเน็ต AIS ${it.code} ซิมใหม่ ${it.price} บาท 30 วัน ${spec}`;
+    ? `โปรเน็ต AIS ${it.code} ${priceLabel} บาท ${it.days} วัน ${pk.net} ${speedLabel(pk.mbps)}`
+    : `โปรเน็ต AIS ${it.code} ซิมใหม่ ${priceLabel} บาท ${ns!.totalGB}GB`;
 const description = ms
-  ? `แพ็ก MY STYLE ${it.code} ${ms.title} ${ms.priceText} ${ms.duration} ${ms.condition} กดรหัส ${code}`
+  ? `แพ็ก MY STYLE AIS ${it.code} ${ms.title} ${ms.priceText} ${ms.duration} กด ${code}`
   : pk
-    ? `สมัครโปร ${it.code} AIS เติมเงิน ${it.price} บาท ใช้ได้ ${it.days} วัน เน็ต ${pk.net} ความเร็ว ${speedLabel(pk.mbps)} ไม่จำกัดปริมาณ ไม่ลดสปีด${pk.bonus?.length ? ' แถม' + pk.bonus[0] : ''} กดรหัส ${code}`
-    : `สมัครโปร ${it.code} AIS สำหรับซิมใหม่/ย้ายค่าย ${it.price} บาท 30 วัน เน็ตรวม ${ns!.totalGB}GB ${ns!.call} กดรหัส ${code}`;
+    ? `โปรเน็ต AIS ${it.code} ${priceLabel} บาท ${it.days} วัน ${pk.net} ${speedLabel(pk.mbps)} ไม่อั้น ไม่ลดสปีด กด ${code}`
+    : `โปรเน็ต AIS ${it.code} ซิมใหม่ ${priceLabel} บาท 30 วัน เน็ต ${ns!.totalGB}GB กด ${code}`;
 const keywords = [
   `โปรเน็ต AIS ${it.code}`, `สมัครโปร ${it.code}`, `โปร ${it.code}`, code,
-  ...(ms ? ['แพ็ก MY STYLE AIS', ms.title] : pk ? [`โปรเน็ต AIS ${it.price} บาท`, `เน็ต AIS ${it.days} วัน`, `เน็ตไม่อั้น ${speedLabel(pk.mbps)}`] : [`โปรเน็ต AIS ${it.price} บาท`, 'โปรซิมใหม่ AIS', `เน็ต ${ns!.totalGB}GB`]),
+  ...(ms ? ['แพ็ก MY STYLE AIS', ms.title] : pk ? [`โปรเน็ต AIS ${priceLabel} บาท`, `เน็ต AIS ${it.days} วัน`, `เน็ตไม่อั้น ${speedLabel(pk.mbps)}`] : [`โปรเน็ต AIS ${priceLabel} บาท`, 'โปรซิมใหม่ AIS', `เน็ต ${ns!.totalGB}GB`]),
 ].join(', ');
 
 // โปรใกล้เคียง
@@ -69,8 +70,8 @@ const related = pool
   .slice(0, 6);
 const relatedCards = related.filter((x) => x.kind === 'ais').slice(0, 3).map((x) => (x as any).p as Pkg);
 const label = (x: Item) =>
-  x.kind === 'ais' ? `โปร ${x.code} · ${x.price} บาท ${x.days} วัน ${speedLabel(x.p.mbps)}`
-  : x.kind === 'newsim' ? `โปร ${x.code} · ซิมใหม่ ${x.price} บาท ${x.n.totalGB}GB`
+  x.kind === 'ais' ? `โปร ${x.code} · ${formatBaht(x.price)} บาท ${x.days} วัน ${speedLabel(x.p.mbps)}`
+  : x.kind === 'newsim' ? `โปร ${x.code} · ซิมใหม่ ${formatBaht(x.price)} บาท ${x.n.totalGB}GB`
   : `MY STYLE ${x.code} · ${x.m.title}`;
 const listHref = pk ? `/ais-${it.days}-day/` : ms ? '/ais-my-style/' : '/ais-new-sim/';
 const listName = pk ? `โปร ${it.days} วัน` : ms ? 'แพ็ก MY STYLE' : 'เปิดซิมใหม่';
@@ -84,7 +85,7 @@ const faq: [string, string][] = ms
       [`ใช้ได้นานแค่ไหน?`, `ตามใบโปรคือ ${ms.duration} สิทธิ์ใช้ได้สูงสุด 6 เดือน โดยกดรับตาม SMS ทุกเดือน`],
     ]
   : [
-      [`สมัครโปร ${it.code} กดอะไร?`, `กด ${code} แล้วโทรออก หรือแตะปุ่ม "กดสมัคร" บนหน้านี้ ระบบจะหักเงิน ${it.price} บาทจากยอดเงินในซิม`],
+      [`สมัครโปร ${it.code} กดอะไร?`, `กด ${code} แล้วโทรออก หรือแตะปุ่ม "กดสมัคร" บนหน้านี้ ระบบจะหักเงิน ${priceLabel} บาทจากยอดเงินในซิม`],
       [`โปร ${it.code} ใช้ได้กี่วัน?`, `ใช้ได้ ${it.days} วัน${it.days === 1 ? ' (24 ชั่วโมง)' : ''} นับจากเวลาที่สมัครสำเร็จ`],
       ...(pk ? [[`โปร ${it.code} ลดสปีดไหม?`, `เป็นเน็ต ${pk.net} ความเร็ว ${speedLabel(pk.mbps)} ไม่จำกัดปริมาณ ไม่ลดสปีดตลอด ${it.days} วัน`] as [string, string]]
              : [[`ใช้เน็ตครบ ${ns!.totalGB}GB แล้วเป็นอย่างไร?`, ns!.after] as [string, string]]),
@@ -110,13 +111,13 @@ const schema = [
   <section class="hero">
     <div>
       <span class="badge">{pk ? `${pk.net} · ไม่อั้น ไม่ลดสปีด` : ms ? 'แพ็ก MY STYLE' : 'ซิมใหม่ / ย้ายค่าย'}</span>
-      <h1>{ms ? `แพ็ก MY STYLE ${it.code} — ${ms.title}` : `โปรเน็ต AIS ${it.code} — ${it.price} บาท ${it.days} วัน`}</h1>
+      <h1>{ms ? `แพ็ก MY STYLE ${it.code} — ${ms.title}` : `โปรเน็ต AIS ${it.code} — ${priceLabel} บาท ${it.days} วัน`}</h1>
       <p class="tag">{pk ? `เน็ต ${pk.net} ${speedLabel(pk.mbps)} ไม่จำกัดปริมาณ เฉลี่ย ${perDay(pk)} บาท/วัน` : ms ? `${ms.priceText} · ${ms.duration} · ${ms.condition}` : `เน็ตรวม ${ns!.totalGB}GB นาน 30 วัน · ${ns!.call}`}</p>
     </div>
     <div class="offer">
       {ms && ms.price == null
         ? <div class="o-price o-dur">{ms.duration}</div>
-        : <div class="o-price"><small>฿</small>{(charge ?? it.price).toLocaleString('th-TH')}</div>}
+        : <div class="o-price"><small>฿</small>{priceLabel}</div>}
       <div class="o-meta">{ms ? ms.priceText : `${it.days} วัน · ${spec}`}</div>
       <span class="dialbox"><code class="o-code">{code}</code></span>
       <a class="o-btn" href={href} data-pkg={it.code}>กดสมัครโปร {it.code}</a>
@@ -129,7 +130,7 @@ const schema = [
     <table>
       <tbody>
         <tr><th scope="row">รหัสแพ็กเกจ</th><td>{it.code}</td></tr>
-        <tr><th scope="row">ราคา</th><td>{ms ? (ms.price != null ? `${ms.price.toLocaleString('th-TH')} บาท/เดือน (รวมภาษี)` : `${ms.priceText} — ใบโปรไม่ได้พิมพ์ราคาแยก ตรวจใน SMS`) : `${it.price.toLocaleString('th-TH')} บาท (รวมภาษี)`}</td></tr>
+        <tr><th scope="row">ราคา</th><td>{ms ? (ms.price != null ? `${formatBaht(ms.price)} บาท/เดือน (รวมภาษี)` : `${ms.priceText} — ใบโปรไม่ได้พิมพ์ราคาแยก ตรวจใน SMS`) : `${priceLabel} บาท (รวมภาษี)`}</td></tr>
         {!ms && <tr><th scope="row">ระยะเวลา</th><td>{it.days} วัน{it.days <= 2 ? ` (${it.days * 24} ชั่วโมง)` : ''}</td></tr>}
         {pk && <tr><th scope="row">ความเร็ว</th><td>{pk.net} {speedLabel(pk.mbps)} ไม่จำกัดปริมาณ ไม่ลดสปีด</td></tr>}
         {pk && <tr><th scope="row">เฉลี่ยต่อวัน</th><td>{perDay(pk)} บาท</td></tr>}
@@ -170,7 +171,7 @@ const schema = [
   </ul>
 
   <div class="sticky">
-    <div><b>โปร {it.code}</b> · {ms ? ms.priceText : `${it.price} บาท / ${it.days} วัน`}</div>
+    <div><b>โปร {it.code}</b> · {ms ? ms.priceText : `${priceLabel} บาท / ${it.days} วัน`}</div>
     <a href={href} data-pkg={it.code}>กดสมัคร</a>
   </div>
 </Base>

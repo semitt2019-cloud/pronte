@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { SPEED_GUIDE, speedLabel, AIS } from '../data/ais';
 import { faqSchema, breadcrumb } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
 const title = 'เน็ต 2, 4, 6, 10 Mbps ต่างกันยังไง ใช้ทำอะไรได้บ้าง';
 const description = 'อธิบายความเร็วเน็ตมือถือแต่ละระดับ 512 Kbps ถึง 10 Mbps ดู YouTube, TikTok, เล่นเกม, ไลฟ์สดได้แค่ไหน พร้อมราคาโปร AIS ที่ถูกที่สุดในแต่ละความเร็ว';
@@ -27,7 +28,7 @@ const faq: [string, string][] = [
               <td><strong>{speedLabel(s.mbps)}</strong></td>
               <td>{s.good}</td>
               <td>{s.limit}</td>
-              <td>{c ? `${c.price} บาท / ${c.days} วัน` : '–'}</td>
+              <td>{c ? `${formatBaht(c.price)} บาท / ${c.days} วัน` : '–'}</td>
             </tr>
           );
         })}

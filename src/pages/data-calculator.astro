@@ -151,6 +151,11 @@ const schema = [
   const ranges = [...document.querySelectorAll('[data-act]')];
   const days = $('#days');
   const fmt = (gb) => gb < 1 ? Math.round(gb * 1000) + ' MB' : (gb < 10 ? gb.toFixed(1) : Math.round(gb)) + ' GB';
+  const baht = (n) => {
+    const cents = Math.round(Number(n) * 100);
+    const fraction = cents % 100 !== 0;
+    return (cents / 100).toLocaleString('th-TH', fraction ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+  };
   const sp = (m) => m < 1 ? m * 1000 + ' Kbps' : m + ' Mbps';
   const card = (tag, title, price, sub, why, p, best) =>
     `<div class="rc dialbox${best ? ' best' : ''}"><span class="tg">${tag}</span><b class="t">${title}</b><div class="pr">${price}</div><div class="sb">${sub}</div><p>${why}</p><code class="dial">${p.ussd}</code><a class="go" href="${p.tel}" data-pkg="${p.code}">กดสมัคร</a></div>`;
@@ -183,17 +188,17 @@ const schema = [
     const dp = PK.day[dk];
     const dailyCost = dp.price * d;
     const out = [];
-    const monthWhy = `ไม่อั้น ${m.speed} ใช้ได้ทั้งเดือน ไม่ต้องนับ GB` + (dailyCost > m.price ? ` ถูกกว่ากดรายวัน ${d} วัน (${dailyCost.toLocaleString()}฿) ถึง ${(dailyCost - m.price).toLocaleString()} บาท` : '');
+    const monthWhy = `ไม่อั้น ${m.speed} ใช้ได้ทั้งเดือน ไม่ต้องนับ GB` + (dailyCost > m.price ? ` ถูกกว่ากดรายวัน ${d} วัน (${baht(dailyCost)}฿) ถึง ${baht(dailyCost - m.price)} บาท` : '');
     if (dailyCost < m.price) {
-      out.push(card('คุ้มที่สุดสำหรับคุณ', `กดรายวันเฉพาะวันที่ใช้`, `${dp.price}฿ <small>/ วัน</small>`, `ไม่อั้น ${dp.speed} · ${d} วัน ≈ ${dailyCost.toLocaleString()}฿/เดือน`, `ใช้แค่ ${d} วันต่อเดือน กดรายวันถูกกว่าโปร 30 วัน (${m.price}฿)`, dp, true));
-      out.push(card('ถ้าเริ่มใช้บ่อยขึ้น', `โปร 30 วัน`, `${m.price}฿ <small>/ 30 วัน</small>`, `ไม่อั้น ${m.speed}`, monthWhy, m, false));
+      out.push(card('คุ้มที่สุดสำหรับคุณ', `กดรายวันเฉพาะวันที่ใช้`, `${baht(dp.price)}฿ <small>/ วัน</small>`, `ไม่อั้น ${dp.speed} · ${d} วัน ≈ ${baht(dailyCost)}฿/เดือน`, `ใช้แค่ ${d} วันต่อเดือน กดรายวันถูกกว่าโปร 30 วัน (${baht(m.price)}฿)`, dp, true));
+      out.push(card('ถ้าเริ่มใช้บ่อยขึ้น', `โปร 30 วัน`, `${baht(m.price)}฿ <small>/ 30 วัน</small>`, `ไม่อั้น ${m.speed}`, monthWhy, m, false));
     } else {
-      out.push(card('คุ้มที่สุดสำหรับคุณ', `โปร 30 วัน`, `${m.price}฿ <small>/ 30 วัน</small>`, `ไม่อั้น ${m.speed} · ตกวันละ ${Math.round(m.price / 30)}฿`, monthWhy, m, true));
-      if (tier <= 2) out.push(card('ใช้หนักแค่บางสัปดาห์', `โปร 7 วัน`, `${PK.week.price}฿ <small>/ 7 วัน</small>`, `ไม่อั้น ${PK.week.speed}`, 'ช่วงสอบหรือช่วงงานเยอะ กดเฉพาะสัปดาห์นั้น', PK.week, false));
-      else out.push(card('วันส่งงาน / วันสอบ', `โปรรายวัน`, `${dp.price}฿ <small>/ วัน</small>`, `ไม่อั้น ${dp.speed}`, 'สำรองไว้สำหรับวันที่ต้องใช้หนักจริง', dp, false));
+      out.push(card('คุ้มที่สุดสำหรับคุณ', `โปร 30 วัน`, `${baht(m.price)}฿ <small>/ 30 วัน</small>`, `ไม่อั้น ${m.speed} · ตกวันละ ${baht(Math.round(m.price / 30))}฿`, monthWhy, m, true));
+      if (tier <= 2) out.push(card('ใช้หนักแค่บางสัปดาห์', `โปร 7 วัน`, `${baht(PK.week.price)}฿ <small>/ 7 วัน</small>`, `ไม่อั้น ${PK.week.speed}`, 'ช่วงสอบหรือช่วงงานเยอะ กดเฉพาะสัปดาห์นั้น', PK.week, false));
+      else out.push(card('วันส่งงาน / วันสอบ', `โปรรายวัน`, `${baht(dp.price)}฿ <small>/ วัน</small>`, `ไม่อั้น ${dp.speed}`, 'สำรองไว้สำหรับวันที่ต้องใช้หนักจริง', dp, false));
     }
     const ns = PK.newsim.find((n) => n.gb >= month) || PK.newsim[PK.newsim.length - 1];
-    out.push(card('เพิ่งเปิดซิมใหม่ (ภายใน 7 วัน)', `แพ็กซิมใหม่ ${ns.gb} GB`, `${ns.price}฿ <small>/ 30 วัน</small>`, `เน็ตรวม ${ns.gb} GB`, (ns.gb >= month ? `พอกับที่คุณใช้ (≈ ${fmt(month)})` : `ใช้เกิน ${ns.gb} GB แล้ว ${ns.after}`) + ' สมัครได้เฉพาะซิมใหม่', ns, false));
+    out.push(card('เพิ่งเปิดซิมใหม่ (ภายใน 7 วัน)', `แพ็กซิมใหม่ ${ns.gb} GB`, `${baht(ns.price)}฿ <small>/ 30 วัน</small>`, `เน็ตรวม ${ns.gb} GB`, (ns.gb >= month ? `พอกับที่คุณใช้ (≈ ${fmt(month)})` : `ใช้เกิน ${ns.gb} GB แล้ว ${ns.after}`) + ' สมัครได้เฉพาะซิมใหม่', ns, false));
     $('#recs').innerHTML = out.join('');
   }
 

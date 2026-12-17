@@ -7,6 +7,7 @@ import { AIS, perDay, speedLabel, type Pkg } from '../data/ais';
 import { TRAVEL_BOOKING } from '../data/affiliates';
 import { ussd, telHref, SITE } from '../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 import { POSTS, catOf } from '../lib/blog';
 
 const travelGuides = POSTS.filter((p) => catOf(p) === 'travel').sort((a, b) => a.meta.h1.localeCompare(b.meta.h1, 'th'));
@@ -106,12 +107,12 @@ const schema = [
     {trips.filter((p) => p.days >= g.min && p.days <= g.max).map((p) => (
       <div class:list={['tp dialbox', { hot: p.hot }]}>
         <span class="lb">{p.hot ? '⭐ ' : ''}{p.trip}</span>
-        <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
+        <div class="pr"><b>{formatBaht(p.price)}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net}</div>
         <p>{p.why}</p>
         {p.bonus && <ul class="o-bonus">{p.bonus.map((b) => <li>{b}</li>)}</ul>}
         <code class="dial">{ussd(p.code)}</code>
-        <a class="go" href={telHref(p.code)} data-pkg={p.code} aria-label={`สมัคร AIS ${p.days} วัน ${p.price} บาท ${speedLabel(p.mbps)}`}>กดสมัคร AIS</a>
+        <a class="go" href={telHref(p.code)} data-pkg={p.code} aria-label={`สมัคร AIS ${p.days} วัน ${formatBaht(p.price)} บาท ${speedLabel(p.mbps)}`}>กดสมัคร AIS</a>
       </div>
     ))}
       </div>

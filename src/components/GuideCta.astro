@@ -2,6 +2,7 @@
 // กล่องโปรเน็ต AIS ยอดนิยม (กดสมัครได้ทันที) — ใช้ในบทความหมวดความรู้เน็ต AIS
 import { AIS, speedLabel } from '../data/ais';
 import { ussd, telHref } from '../config';
+import { formatBaht } from '../lib/money';
 
 interface Props { heading?: string; codes?: string[] }
 const { heading = 'โปรเน็ต AIS ไม่อั้น ไม่ลดสปีด ที่คนเลือกบ่อย', codes = ['7721', '7724', '7629', '7790'] } = Astro.props;
@@ -15,7 +16,7 @@ const list = codes.map((c) => AIS.find((p) => p.code === c)).filter(Boolean) as 
     {list.map((p) => (
       <div class="c dialbox">
         <i>{LABEL[p.days] ?? `${p.days} วัน`}</i>
-        <b>{p.price}฿<small>/{p.days} วัน</small></b>
+        <b>{formatBaht(p.price)}฿<small>/{p.days} วัน</small></b>
         <span>ไม่อั้น {speedLabel(p.mbps)} · {p.net}</span>
         <code class="dial">{ussd(p.code)}</code>
         <a class="go" href={telHref(p.code)} data-pkg={p.code}>กดสมัคร</a>

@@ -8,9 +8,10 @@ import { NEW_SIM } from '../../data/newsim';
 import { MY_STYLE } from '../../data/mystyle';
 import { CONTACT, SITE, lineHref, telHref, ussd } from '../../config';
 import { breadcrumb, faqSchema, offersSchema } from '../../lib/seo';
+import { formatBaht } from '../../lib/money';
 
 const path = '/packages/';
-const money = (n: number) => n.toLocaleString('th-TH');
+const money = (n: number) => formatBaht(n);
 const priceRange = (prices: number[]) => {
   const min = Math.min(...prices);
   const max = Math.max(...prices);

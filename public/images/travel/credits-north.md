@@ -40,7 +40,7 @@ nan-wat-phumin.jpg
 ต้นทาง: https://commons.wikimedia.org/wiki/File:Wat_Phumin_2018-07-30_(02).jpg
 ใบอนุญาต: https://creativecommons.org/publicdomain/zero/1.0/ (CC0)
 ตรวจสิทธิ์: 2026-11-24
-ใช้ไฟล์ย่อขนาด 1280 px จาก Wikimedia ไม่ครอบตัดหรือปรับสี
+ใช้ไฟล์ย่อขนาด 1280 × 1707 จาก Wikimedia ไม่ครอบตัดหรือปรับสี บีบอัด JPEG สำหรับเว็บ
 
 phayao-kwan-phayao.jpg
 ผู้ถ่าย: Chainwit

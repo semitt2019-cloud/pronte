@@ -6,6 +6,7 @@ import { AIS, perDay, speedLabel, type Pkg } from '../data/ais';
 import { PHONE_SHOPS } from '../data/affiliates';
 import { ussd, telHref, SITE } from '../config';
 import { faqSchema, breadcrumb, PRODUCT_IMAGE } from '../lib/seo';
+import { formatBaht } from '../lib/money';
 
 const path = '/phone-5g/';
 const get = (code: string): Pkg => {
@@ -23,7 +24,7 @@ const PICKS: { code: string; label: string; why: string }[] = [
 ];
 const picks = PICKS.map((p) => ({ ...get(p.code), ...p }));
 
-const title = 'มือถือ 5G ซื้อที่ไหนดี เครื่องใหม่ มือสอง ผ่อน 0% พร้อมโปรเน็ต 5G AIS';
+const title = 'มือถือ 5G ซื้อที่ไหนดี พร้อมโปรเน็ต AIS';
 const description = 'เปรียบเทียบที่ซื้อมือถือ 5G ออนไลน์ PowerBuy, TG Fone และ COMPASIA มือสองตรวจสภาพ เช็กลิสต์ก่อนซื้อให้ใช้ 5G ของ AIS ได้เต็มที่ พร้อมโปรเน็ต 5G ไม่อั้นและรหัสกดสมัคร';
 
 const faq: [string, string][] = [
@@ -93,7 +94,7 @@ const schema = [
     {picks.map((p) => (
       <div class="pk dialbox">
         <span class="lb2">{p.label}</span>
-        <div class="pr"><b>{p.price}฿</b><small>/ {p.days} วัน</small></div>
+        <div class="pr"><b>{formatBaht(p.price)}฿</b><small>/ {p.days} วัน</small></div>
         <div class="sp">เน็ตไม่อั้น {speedLabel(p.mbps)} · {p.net} · เฉลี่ย {perDay(p)}฿/วัน</div>
         <p>{p.why}</p>
         <code class="dial">{ussd(p.code)}</code>
